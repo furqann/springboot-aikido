@@ -2,10 +2,9 @@ package com.example.aikido.service;
 
 import com.example.aikido.repository.RemoteUrlRepository;
 import java.net.URI;
-import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpMethod;
@@ -25,7 +24,7 @@ public class ForwardingService {
 	private final Set<String> allowedBaseUrls;
 
 	public ForwardingService(RemoteUrlRepository remoteUrlRepository, RestTemplate restTemplate,
-			@Value("${forwarding.allowed-base-urls}") List<String> allowedBaseUrls) {
+			@Qualifier("allowedBaseUrls") Set<String> allowedBaseUrls) {
 		this.remoteUrlRepository = remoteUrlRepository;
 		this.restTemplate = restTemplate;
 		this.allowedBaseUrls = Set.copyOf(allowedBaseUrls);

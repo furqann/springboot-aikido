@@ -6,8 +6,8 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 import com.example.aikido.repository.RemoteUrlRepository;
-import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.HttpMethod;
@@ -34,7 +34,7 @@ class ForwardingServiceTest {
 				.andExpect(method(HttpMethod.POST))
 				.andRespond(withSuccess("ok", MediaType.TEXT_PLAIN));
 
-		ForwardingService service = new ForwardingService(repository, restTemplate, List.of(baseUrl));
+		ForwardingService service = new ForwardingService(repository, restTemplate, Set.of(baseUrl));
 
 		assertEquals(HttpStatus.OK, service.forward("widgets", Map.of("name", "widget")).getStatusCode());
 		mockServer.verify();
