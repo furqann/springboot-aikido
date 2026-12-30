@@ -1,0 +1,1 @@
+INSERT INTO remote_endpoint (id, base_url) VALUES (1, 'https://httpbin.org/anything');
