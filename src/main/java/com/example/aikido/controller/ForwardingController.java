@@ -16,8 +16,8 @@ public class ForwardingController {
 		this.forwardingService = forwardingService;
 	}
 
-	@PostMapping("/api/{pathVariable}")
-	public ResponseEntity<String> method(@PathVariable String pathVariable, @RequestBody Object requestBody) {
-		return forwardingService.forward(pathVariable, requestBody);
+	@PostMapping("/api/{method}")
+	public ResponseEntity<String> method(@PathVariable String method, @RequestBody Object requestBody) {
+		return forwardingService.forward(method, requestBody);
 	}
 }

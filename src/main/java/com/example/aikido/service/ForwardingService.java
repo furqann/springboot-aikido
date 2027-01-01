@@ -30,14 +30,14 @@ public class ForwardingService {
 		this.allowedBaseUrls = Set.copyOf(allowedBaseUrls);
 	}
 
-	public ResponseEntity<String> forward(String pathVariable, Object requestBody) {
-		if (pathVariable == null || !VALID_PATH_VARIABLE.matcher(pathVariable).matches()) {
+	public ResponseEntity<String> forward(String method, Object requestBody) {
+		if (method == null || !VALID_PATH_VARIABLE.matcher(method).matches()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid path variable");
 		}
 
 		URI baseUri = validateBaseUrl(remoteUrlRepository.findBaseUrl());
 		URI targetUri = UriComponentsBuilder.fromUri(baseUri)
-				.pathSegment(pathVariable)
+				.pathSegment(method)
 				.build()
 				.encode()
 				.toUri();
