@@ -17,8 +17,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 @Service
 public class ForwardingService {
 
-	private static final Pattern VALID_PATH_VARIABLE = Pattern.compile("[A-Za-z0-9_-]{1,128}");
-
 	private final RemoteUrlRepository remoteUrlRepository;
 	private final RestTemplate restTemplate;
 	private final Set<String> allowedBaseUrls;
@@ -31,9 +29,6 @@ public class ForwardingService {
 	}
 
 	public ResponseEntity<String> forward(String method, Object requestBody) {
-		if (method == null || !VALID_PATH_VARIABLE.matcher(method).matches()) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid path variable");
-		}
 
 		URI baseUri = validateBaseUrl(remoteUrlRepository.findBaseUrl());
 		URI targetUri = UriComponentsBuilder.fromUri(baseUri)
